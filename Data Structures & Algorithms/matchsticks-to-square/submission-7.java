@@ -1,0 +1,29 @@
+class Solution {
+    public boolean makesquare(int[] matchsticks) {
+        int length = Arrays.stream(matchsticks).sum() / 4;
+        int[] sides = new int[4];
+        if (Arrays.stream(matchsticks).sum() % 4 != 0) return false;
+        Arrays.sort(matchsticks);
+        for (int i = 0, j = matchsticks.length - 1; i < j; i++, j--) {
+            int temp = matchsticks[i];
+            matchsticks[i] = matchsticks[j];
+            matchsticks[j] = temp;
+        }
+        return backtrack(0, matchsticks, sides, length);
+    }
+    private boolean backtrack(int i, int[] matchsticks, int[] sides, int length) {
+        if (i == matchsticks.length) {
+            return true;
+        }
+        for (int j = 0; j < 4; j++) {
+            if  (sides[j] + matchsticks[i] <= length) {
+                sides[j] += matchsticks[i];
+                if (backtrack(i + 1, matchsticks, sides, length)) {
+                    return true;
+                }
+                sides[j] -= matchsticks[i];
+            } 
+        }
+        return false;
+    }
+}
